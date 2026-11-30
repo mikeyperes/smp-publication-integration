@@ -27,7 +27,7 @@ as the frontend. The examples explain named skins versus Elementor-owned skins.
 
 ## Features
 
-- Disabling Article Table of Contents removes dedicated Elementor contents widgets, including their outer wrappers.
+- An Elementor Shortcode widget dedicated to the SMP Contents shortcode is omitted when the shortcode produces no output. Elementor continues to own its native Table of Contents widget.
 
 ### Schema checks for public URLs
 

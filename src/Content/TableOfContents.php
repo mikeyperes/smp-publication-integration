@@ -1,6 +1,7 @@
 <?php
 namespace smp_publication_integration\Content;
 
+use Hexa\PluginCore\ShortcodeRegistry\ElementorShortcodeVisibility;
 use smp_publication_integration\Support\Fields;
 use smp_publication_integration\Support\RuntimeContext;
 use smp_publication_integration\Support\Settings;
@@ -10,10 +11,13 @@ if ( ! defined( "ABSPATH" ) ) {
 }
 
 final class TableOfContents {
+    /** Names the Contents shortcode shared by the renderer and Core visibility policy. */
     public const SHORTCODE = "smp_table_of_contents";
 
+    /** Registers article Contents output and its opt-in Elementor shortcode policy. */
     public function register(): void {
         add_shortcode( self::SHORTCODE, [ $this, "render_shortcode" ] );
+        ElementorShortcodeVisibility::omit_empty_widgets_for( [ self::SHORTCODE ] );
         add_filter( "the_content", [ $this, "filter_content" ], 11 );
         add_action( "wp_head", [ $this, "print_styles" ], 32 );
         add_action( "wp_footer", [ $this, "print_auto_inject_script" ], 32 );
