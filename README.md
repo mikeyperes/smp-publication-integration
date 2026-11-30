@@ -27,6 +27,8 @@ as the frontend. The examples explain named skins versus Elementor-owned skins.
 
 ## Features
 
+- Disabling Article Table of Contents removes dedicated Elementor contents widgets, including their outer wrappers.
+
 ### Schema checks for public URLs
 
 The schema diagnostic uses WordPress rewrite rules and query context for same-site HTTP and HTTPS URLs. Static homepages, articles, author archives and category archives use their corresponding graphs and integrity checks. Explicit post-ID checks keep their existing behavior.
