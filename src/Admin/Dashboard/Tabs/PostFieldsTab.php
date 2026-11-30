@@ -268,17 +268,6 @@ trait PostFieldsTab {
         return $html;
     }
 
-
-    private function elementor_css_report_html(): string {
-        $report = \smp_publication_integration\Content\ElementorCssCacheBusting::test_report();
-        $html = $this->simple_status_html( ! empty( $report["enabled"] ) && (int) $report["css_files"] > 0, "Elementor CSS files found: " . (int) $report["css_files"] );
-        $html .= "<table class=\"widefat striped\"><thead><tr><th>File</th><th>Readable</th><th>Cache query</th></tr></thead><tbody>";
-        foreach ( $report["sample_files"] as $file ) {
-            $html .= "<tr><td><code>" . esc_html( $file["file"] ) . "</code></td><td>" . self::ico( (bool) $file["readable"], true ) . "</td><td><code>" . esc_html( $file["query"] ) . "</code></td></tr>";
-        }
-        return $html . "</tbody></table>";
-    }
-
     private function muckrack_report_html(): string {
         $rows = \smp_publication_integration\Content\MuckRackVerification::integrity_report( 10 );
         $forced = Settings::bool( "muckrack_author_always_show" );

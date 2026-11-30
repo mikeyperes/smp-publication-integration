@@ -1,3 +1,7 @@
+## 2.13.30 - 2026-11-30
+
+- Remove Elementor CSS rebuilds, URL versioning, and LiteSpeed cache interception to prevent database upgrades from timing out while rebuilding styles.
+
 ## 2.13.10 - 2026-11-15
 
 - Send AI-writing calls through the dedicated API host using Core HMAC signing. Map the prior default endpoint to the new address, preserve custom endpoints, and send an empty status payload. Bundle Core 3.62.1.

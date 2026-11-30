@@ -37,8 +37,7 @@ $checks = [
         && str_contains( $core_ui_source, "function initCollectionFilters(scope)" )
         && str_contains( $core_ui_source, "DOMContentLoaded" )
         && str_contains( $core_ui_source, "hexa-core-host-tab-loaded" ),
-    'Every Features card is closed by default.' => str_contains( $dashboard, '"open" => false' )
-        && ! str_contains( $dashboard, '"elementor_css_cache_busting" === $snippet_id' ),
+    'Every Features card is closed by default.' => str_contains( $dashboard, '"open" => false' ),
     'Features are organized into four clear groups.' => str_contains( $dashboard, 'data-smpi-feature-group=' )
         && str_contains( $dashboard, '"Article design"' )
         && str_contains( $dashboard, '"Authors and verification"' )

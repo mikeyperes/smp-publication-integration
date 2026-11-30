@@ -263,17 +263,6 @@ final class QuickStartFeatures {
                     [ "label" => "Deletes media", "value" => "Associated featured, inline, and gallery media" ],
                 ],
             ],
-            "elementor_css_cache_busting" => [
-                "title" => "Elementor CSS cache busting",
-                "description" => "Keeps Elementor upload CSS cache-safe on the frontend.",
-                "settings" => [
-                    "elementor_css_cache_busting" => true,
-                ],
-                "details" => [
-                    [ "label" => "Enabled", "value" => "Yes" ],
-                    [ "label" => "Scope", "value" => "/wp-content/uploads/elementor/css/ only" ],
-                ],
-            ],
             "elementor_primary_category" => [
                 "title" => "Elementor primary category",
                 "description" => "Adds an Elementor dynamic tag that shows one category and suppresses the WordPress default category.",

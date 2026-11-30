@@ -293,14 +293,10 @@ The Plugins tab displays the installed starter and activation state for SMP Veri
 - **Code:** `src/Content/PublicationContentTypes.php`, `src/Content/ArticleTypes.php`
 
 ### Publishing guards
-- **Switch:** `post_featured_image_required`, `hide_home_posts_without_featured_image`, post time display `post_time_mode`, Elementor CSS cache busting `elementor_css_cache_busting`.
-
-### Elementor CSS and the page cache
-- **Does:** adds each Elementor CSS file's change time to its link (with `elementor_css_cache_busting` on), and whenever Elementor clears its CSS cache (every Site Settings save) rebuilds the Elementor CSS files (pages, templates, the site kit and loop items) in the same request, so cached pages keep linking working CSS. When Elementor clears its cache while still starting up (a pending database upgrade), the rebuild waits until Elementor has finished loading, so add-ons such as JetElements are ready. It never clears the whole page cache: it removes LiteSpeed Cache's built-in Elementor listener that would purge everything on that event.
-- **Code:** `src/Content/ElementorCssCacheBusting.php`
+- **Switch:** `post_featured_image_required`, `hide_home_posts_without_featured_image`, post time display `post_time_mode`.
 
 ### Admin code and shortcode displays
-- **Does:** every code block on SMP's tabs (HTML structure, built-in CSS, Elementor CSS samples, feature implementation notes, the Publication Pages templates, Post Fields code examples, Publishing Rules readmes, Schema Settings JSON, Schema Tests results and the Post HTML Cleanup preview) is color-coded with a copy button (Hexa WP Core 3.34.1 or newer), and every shortcode (people tabs, Shortcodes tab, Article Design examples) is shown with its copy button and each attribute's default and meaning.
+- **Does:** every code block on SMP's tabs (HTML structure, built-in CSS, feature implementation notes, the Publication Pages templates, Post Fields code examples, Publishing Rules readmes, Schema Settings JSON, Schema Tests results and the Post HTML Cleanup preview) is color-coded with a copy button (Hexa WP Core 3.34.1 or newer), and every shortcode (people tabs, Shortcodes tab, Article Design examples) is shown with its copy button and each attribute's default and meaning.
 - **Code:** `src/Admin/CodeViews.php` over Hexa WP Core's `WpAdminComponents\CodeDisplay` and `ShortcodeRegistry\ShortcodeBreakdown`.
 
 ### Update Center
@@ -434,9 +430,6 @@ The suite covers navigation, article defaults, article/FAQ output, authorship, t
 
 ### 2.13.9
 - "What to Know" summary field is smaller and read-only, with an Edit manually button to unlock it.
-
-### 2.13.8
-- Elementor CSS rebuild waits until Elementor has finished loading. Before, a pending Elementor database upgrade rebuilt CSS too early, which crashed sites running JetElements on every admin load.
 
 ### 2.13.6
 - Archive listings: `smpi_archive_side` shows the second story beside the lead, and `smpi_archive_rest_<n>` starts the story grid after the first n stories.
@@ -750,10 +743,6 @@ The suite covers navigation, article defaults, article/FAQ output, authorship, t
 ### 2.4.22
 
 - Breadcrumbs now render on author archives, search results, the page-not-found page and custom taxonomy archives, where `[smp_breadcrumbs]` printed nothing before.
-
-### 2.4.21
-
-- Clearing Elementor's CSS cache now also clears the LiteSpeed page cache, so no cached page keeps linking CSS files Elementor just deleted (pages showed unstyled until rebuilt).
 
 ### 2.4.20
 

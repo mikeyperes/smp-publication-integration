@@ -121,7 +121,6 @@ final class Plugin {
             new Content\ArchiveSearch(),
             new Content\RelatedTags(),
             new Content\EstimatedReadTime(),
-            new Content\ElementorCssCacheBusting(),
             new Content\ElementorFrontendCompatibility(),
             new Content\ElementorPrimaryCategory(),
             new Content\PostOpeningParagraph(),

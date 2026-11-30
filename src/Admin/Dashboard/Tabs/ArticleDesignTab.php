@@ -415,9 +415,8 @@ trait ArticleDesignTab {
     }
 
     private function render_system_feature_group( array $settings ): void {
-        $this->feature_group_open( "system-integrations", "System integrations", "Elementor asset behavior and HWS admin access reporting." );
+        $this->feature_group_open( "system-integrations", "System integrations", "HWS admin access reporting." );
 
-        $this->feature_card_from_snippet( "elementor_css_cache_busting", $this->elementor_css_report_html() );
         $this->feature_card(
             "HWS masked admin URL",
             "hws_masked_admin_report_enabled",
