@@ -27,6 +27,8 @@ as the frontend. The examples explain named skins versus Elementor-owned skins.
 
 ## Features
 
+- Post cleanup keeps article links intact: the save filter cleans the unslashed HTML and re-slashes it, so hyperlinks no longer gain a stray `\"` / `&quot;` at the end on every save (2.13.31).
+
 - An Elementor Shortcode widget dedicated to the SMP Contents shortcode is omitted when the shortcode produces no output. Elementor continues to own its native Table of Contents widget.
 
 ### Schema checks for public URLs

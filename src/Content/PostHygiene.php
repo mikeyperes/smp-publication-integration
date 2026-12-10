@@ -44,7 +44,8 @@ final class PostHygiene {
             return $data;
         }
 
-        $data["post_content"] = self::sanitize_html( (string) $data["post_content"] );
+        // wp_insert_post_data content arrives slashed; sanitize the real HTML, then re-slash.
+        $data["post_content"] = wp_slash( self::sanitize_html( wp_unslash( (string) $data["post_content"] ) ) );
         return $data;
     }
 
