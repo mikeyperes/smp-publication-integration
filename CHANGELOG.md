@@ -1,3 +1,7 @@
+## 2.13.33 - 2026-12-16
+
+- Archive search wrap rule now outranks Elementor container styles.
+
 ## 2.13.32 - 2026-12-16
 
 - Archive search box makes its row container wrap so the post grid keeps full width (author pages showed one-letter-wide columns).

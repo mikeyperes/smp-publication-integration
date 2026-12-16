@@ -157,7 +157,7 @@ final class ArchiveSearch {
 
     private function box_html(): string {
         return '<div class="' . esc_attr( self::BOX_CLASS ) . '" style="width:100%;flex:0 0 100%;grid-column:1/-1">'
-            . '<style>.e-con:has(>.smpi-archive-search),.e-con-inner:has(>.smpi-archive-search),.elementor-container:has(>.smpi-archive-search){flex-wrap:wrap}.e-con-inner:has(>.smpi-archive-search)>.elementor-widget-loop-grid,.e-con:has(>.smpi-archive-search)>.elementor-widget-loop-grid{flex:1 1 100%;width:100%}</style>'
+            . '<style>.e-con:has(>.smpi-archive-search),.e-con>.e-con-inner:has(>.smpi-archive-search),.elementor-container:has(>.smpi-archive-search){flex-wrap:wrap!important}.e-con>.e-con-inner:has(>.smpi-archive-search)>.elementor-widget-loop-grid,.e-con:has(>.smpi-archive-search)>.elementor-widget-loop-grid{flex:1 1 100%!important;width:100%!important;max-width:100%!important}</style>'
             . do_shortcode( '[' . self::shortcode() . ' results_one="%d story" results_many="%d stories"]' )
             . "</div>";
     }
