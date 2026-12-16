@@ -1,3 +1,7 @@
+## 2.13.32 - 2026-12-16
+
+- Archive search box makes its row container wrap so the post grid keeps full width (author pages showed one-letter-wide columns).
+
 ## 2.13.30 - 2026-11-30
 
 - Remove Elementor CSS rebuilds, URL versioning, and LiteSpeed cache interception to prevent database upgrades from timing out while rebuilding styles.
