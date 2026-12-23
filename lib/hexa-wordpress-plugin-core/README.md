@@ -13,10 +13,38 @@
 - Image zoom viewer: `docs/image-zoom.md`
 - Item links and lightbox: `docs/item-link.md`
 - Relative time: `docs/relative-time.md`
+- Dark sign-in card and login screen: `docs/login-screens.md`
 - Admin cards, buttons, pills, collapsibles: `docs/ui.md`
 - Task runner dashboard: `docs/task-runner.md`
 
 ## Features
+
+### Host tab navigation
+- **Does:** Uses normal links and browser history for server-rendered tabs, or swaps the panel in place when the host supplies an AJAX action.
+- **Code:** `src/WpAdminTabs/HostTabsRenderer.php`. Run `node tests/host-tabs-navigation.js` to check both modes.
+
+Email templates support editable HTML sections, sample previews with rendered headers, and plain-text MIME alternatives.
+
+### Dark sign-in screens
+- **Does:** one dark, layered sign-in look (centered card, accent glow, styled fields, tinted errors) for WordPress's own login screen and any plugin's sign-in page, branded by one saved logo, accent and background.
+- **Use:** `LoginCard::html( [ 'title', 'subtitle', 'notices', 'form', 'footer' ] )` on a page; `( new WpLoginScreen( LoginTheme::saved() ) )->register()` for wp-login.php; `LoginTheme::save()` stores the brand.
+- **Code:** `src/LoginScreens/` (docs: `docs/login-screens.md`)
+
+### Moderated form submissions
+
+- **Does:** Saves repeatable submissions with an idempotency key, pending/approved/denied states, decision receipts, and separate mail delivery tracking.
+- **Use:** Open a collection with SubmissionStore::moderated(). The host owns validation, presentation, and moderation effects. See [frontend forms](docs/frontend-forms.md).
+- **Code:** src/FrontendForms/ModeratedSubmissions.php.
+
+### Editable email templates
+- **Does:** Saves From, To, Reply-to, Subject, Body, and Signature. The editor previews sample data and sends a test to an editor-controlled destination.
+- **Use:** Register an EmailTemplate with EmailTemplates, then mount EmailTemplateEditor in the host admin tab. See [email templates and signed actions](docs/email-templates-and-signed-actions.md).
+- **Code:** src/EmailTemplates/.
+
+### Signed action links
+- **Does:** Issues a seven-day, record- and action-bound link with a standalone confirmation served on the site's public front end. The action requires a POST, with one atomic token claim.
+- **Use:** Register a SignedActionPage with host-defined actions, then generate each link from its record and action. See [the signed action contract](docs/email-templates-and-signed-actions.md#signed-actions).
+- **Code:** src/SignedActions/.
 
 ### Content import
 

@@ -1,3 +1,34 @@
+## 3.69.2 - 2026-12-01
+
+- Let server-rendered host tabs follow their links and keep AJAX tabs swapping in place.
+
+## 3.69.1 - 2026-12-01
+
+- Keep the sign-in card's title, spacing and links intact inside page-content templates that restyle headings, paragraphs and links.
+
+## 3.69.0 - 2026-12-01
+
+- Add the dark sign-in card and WordPress login screen theme (`LoginScreens`), branded by one saved logo, accent and background.
+
+## 3.68.3 - 2026-12-01
+
+- Support registered HTML sections in editable email templates and show formatted images and Reply-To in Preview.
+- Send rendered HTML with a plain-text alternative that preserves link destinations.
+
+## 3.68.2 - 2026-12-01
+
+- Use a dedicated public WordPress confirmation route on sites that restrict access to wp-admin.
+
+## 3.68.1 - 2026-12-01
+
+- Add repeatable, status-tracked form submissions and moderation receipts.
+- Explain consumed links when a signed action fails and link to its review dashboard.
+
+## 3.68.0 - 2026-12-01
+
+- Add editable email templates with AJAX sample previews and test sends.
+- Add seven-day signed actions with a private, cookie-free POST confirmation and single-use token storage.
+
 ## 3.67.7 - 2026-11-29
 
 - Omit empty Elementor shortcode widgets for tags registered by their owning plugins.
