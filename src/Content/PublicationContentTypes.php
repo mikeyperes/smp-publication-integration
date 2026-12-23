@@ -29,11 +29,22 @@ final class PublicationContentTypes {
             ]
         );
 
+        // Summary: Retain a fallback only during a staggered Base Tools update.
+        // Issue: Dropping the legacy registration first would break existing public article URLs.
+        // Solution: Check Core's owner after plugin setup and before this registry runs at priority 6.
+        // Test: knowledge-ownership.php
+        add_action( 'init', [ self::class, 'legacy_knowledge_base' ], 5 );
         self::$content_types
-            ->add( self::blog_type( 'knowledge-base', 'Knowledge Base Article', 'Knowledge Base', 'knowledge-base', 'Structured reference and support articles maintained by the publication.', 'dashicons-welcome-learn-more', 24 ) )
             ->add( self::blog_type( 'resources', 'Resource', 'Resources', 'resources', 'Guides, downloads, research, and other reusable publication resources.', 'dashicons-media-document', 25 ) );
 
         return self::$content_types;
+    }
+
+    /** Preserve saved legacy settings until an active owner claims this type. */
+    public static function legacy_knowledge_base(): void {
+        if ( ! ContentTypeRegistry::claimed( 'knowledge-base' ) && ! post_type_exists( 'knowledge-base' ) ) {
+            self::content_types()->add( self::blog_type( 'knowledge-base', 'Knowledge Base Article', 'Knowledge Base', 'knowledge-base', 'Legacy article support until HWS Base Tools takes ownership.', 'dashicons-welcome-learn-more', 24 ) );
+        }
     }
 
     public static function acf_groups(): AcfFieldGroupRegistry {

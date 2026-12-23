@@ -27,6 +27,12 @@ as the frontend. The examples explain named skins versus Elementor-owned skins.
 
 ## Features
 
+### Knowledge Base article integration
+- **Does:** Preserves article features, editorial fields and stored article selections when HWS Base Tools supplies the Knowledge Base. Resources stays with SMP Publication.
+- **Switch:** Article configuration controls individual features. Legacy registration applies only when Core has no current owner.
+- **Use:** Automatic for selected Knowledge Base articles, including the editor-only type.
+- **Code:** `src/Content/PublicationContentTypes.php` and `src/Content/ArticleFeatures.php`.
+
 - Post cleanup keeps article links intact: the save filter cleans the unslashed HTML and re-slashes it, so hyperlinks no longer gain a stray `\"` / `&quot;` at the end on every save (2.13.31).
 
 - An Elementor Shortcode widget dedicated to the SMP Contents shortcode is omitted when the shortcode produces no output. Elementor continues to own its native Table of Contents widget.
@@ -290,7 +296,7 @@ The Plugins tab displays the installed starter and activation state for SMP Veri
 - **Code:** `src/Elementor/PrimaryCategoryTag.php`
 
 ### Content types and article types
-- **Does:** Knowledge Base (`knowledge-base`), Resources (`resources`), Press Release (`press-release`) and Publication Profile (`publication-profile`) post types; article types; shadow posts and press-release inclusion in lists.
+- **Does:** Resources (`resources`), Press Release (`press-release`) and Publication Profile (`publication-profile`) post types; article types; shadow posts and press-release inclusion in lists.
 - **Switch:** `article_types_enabled`, `shadow_posts_enabled`, `shadow_press_releases`, `press_release_include_enabled`, `press_release_include_contexts`, `post_list_defaults_enabled`.
 - **Code:** `src/Content/PublicationContentTypes.php`, `src/Content/ArticleTypes.php`
 
@@ -337,7 +343,7 @@ SMP Publication owns publication-specific behavior:
 - Editorial features, article templates, summaries, FAQs, tables of contents, captions, and inline-photo treatments.
 - Optional multiple authors per article (per-post switch, off by default), bylines, author displays, and MuckRack verification.
 - Publication and article schema object construction.
-- Blog-like custom post types: `knowledge-base` and `resources`.
+- Owns `resources` and supports articles on the Base Tools `knowledge-base` type.
 - Every publication standard page on the Publication Pages tab, including Terms of Use, Privacy Policy, Brand Assets, Headquarters and FAQs (moved from HWS Base Tools in 2.5.17). Their old HWS assignments (`hws_site_page_assignment_<type>`) are still read until a page is assigned here. Only the generic Contact page stays in HWS Base Tools.
 - Newsroom-only settings: Google News URL, MuckRack verification, RSS feed, podcast, coverage topics, area served (Publication Settings tab).
 
@@ -345,7 +351,7 @@ HWS Base Tools owns the website's basic identity (company or person basics, read
 
 ## Custom Post Types
 
-The **Custom Post Types** tab registers `knowledge-base` and `resources` through `Hexa\PluginCore\ContentTypes`. Each structure supports:
+The **Custom Post Types** tab registers `resources` and provides a temporary fallback for older Knowledge Base installations through `Hexa\PluginCore\ContentTypes`. Each structure supports:
 
 - Enable/disable state.
 - Editable public rewrite slug.

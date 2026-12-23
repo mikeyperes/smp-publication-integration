@@ -1,5 +1,9 @@
 # Asset loading
 
+Knowledge Base ownership compatibility adds no assets. Check home, post,
+Knowledge Base article and Custom Post Types against the prior release.
+Existing article assets still follow the article feature selections.
+
 People chips reuse Core SearchBox assets only at rendered forms; no new global assets are enqueued. Chip decoration is scoped to `.hls` and omitted with `none`. Home, ordinary articles and unrelated admin screens gain no assets.
 
 ## Native author badge styles

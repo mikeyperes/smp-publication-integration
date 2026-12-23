@@ -36,6 +36,12 @@ Root namespace: Hexa\PluginCore\
 Source root: src/
 Version source: VERSION
 
+KnowledgeSources\\KnowledgeSources is a Core module for opted-in public documents.
+Register once, supply hexa_knowledge_sources, read items by type and subscribe to
+hexa_knowledge_source_changed. See docs/knowledge-sources.md. During a change
+of host, use ContentTypes\\ContentTypeRegistry::claim before init and check
+::claimed in the fallback registrar.
+
 Current release: 3.67.6
 ```
 
@@ -58,6 +64,7 @@ src/BrandProfiles/      Hexa\PluginCore\BrandProfiles
 src/CoreBootstrap/      Hexa\PluginCore\CoreBootstrap
 src/CoreContracts/      Hexa\PluginCore\CoreContracts
 src/CorePackageUpdates/ Hexa\PluginCore\CorePackageUpdates
+src/LoginScreens/       Hexa\PluginCore\LoginScreens
 src/CoreRuntime/        Hexa\PluginCore\CoreRuntime
 src/ContentCleanup/     Hexa\PluginCore\ContentCleanup
 src/ContentTypes/       Hexa\PluginCore\ContentTypes
@@ -135,6 +142,8 @@ Use `BrandProfiles\BrandProfile` to normalize the domain, display name, HTTPS lo
 Use `FrontendForms\FieldSchema` for the canonical public field contract and `FrontendForms\RichTextValue` for WordPress-safe WYSIWYG storage plus plain-text projections. Hosts own the actual fields, validation messages, rendering, and submission workflow.
 
 Use `MediaUploads\ImageUploadPolicy` and `MediaUploads\WordPressImageUploader` for JPEG, PNG, and WEBP uploads. The host must verify its nonce and capability before storage and remains responsible for attachment association and retention.
+
+Use `LoginScreens\LoginCard::html()` for a plugin's own sign-in page and `LoginScreens\WpLoginScreen` to dress wp-login.php in the same dark card; both read the brand from `LoginScreens\LoginTheme::saved()` (`docs/login-screens.md`).
 
 ## UI Components
 
@@ -1804,3 +1813,9 @@ Core supplies legacy snippet activation, WordPress debug logging, and switches t
 ## Existing AJAX guards
 
 Use the shared AjaxGuard methods for WordPress nonce and capability checks when an existing action needs to retain its current response format. See [existing AJAX actions](docs/existing-ajax-actions.md).
+
+## Email templates and signed confirmation links
+
+Host plugins register editable templates and scoped sample shortcodes in `EmailTemplates`. The `SignedActions` module provides record-bound, seven-day links with a confirmation page and atomic single-use enforcement. See [the setup and testing contract](docs/email-templates-and-signed-actions.md).
+
+`SubmissionStore::moderated($collection)` adds a scoped repeatable submission store, idempotent inserts, review statuses, and delivery receipts. See [repeatable, moderated submissions](docs/frontend-forms.md#repeatable-moderated-submissions).

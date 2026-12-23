@@ -71,7 +71,15 @@ final class ArticleFeatures {
         if (!is_array(get_option(self::OPTION, null))) add_option(self::OPTION, self::defaults(), '', false);
     }
     private static function public_types(array $types): array {
-        return array_values(array_intersect(array_unique(array_map('sanitize_key', $types)), get_post_types(['public' => true], 'names')));
+        $eligible = get_post_types( [ 'public' => true ], 'names' );
+        // Summary: Keep the selected article tools available to Knowledge Base editors.
+        // Issue: An editor-only Knowledge Base disappears from a public-types-only selector.
+        // Solution: Include its registered UI without making its archive or REST routes public.
+        // Test: Knowledge Base editor and article feature readback.
+        if ( ! empty( get_post_type_object( 'knowledge-base' )->show_ui ) ) {
+            $eligible['knowledge-base'] = 'knowledge-base';
+        }
+        return array_values( array_intersect( array_unique( array_map( 'sanitize_key', $types ) ), $eligible ) );
     }
     public static function article_types(): array {
         $types = apply_filters('smpi_article_post_types', self::configuration()['article_types'] ?? []);

@@ -4,7 +4,7 @@
  * Description: Publication profile integration for Scale My Publication systems.
  * Author: Michael Peres
  * Plugin URI: https://github.com/mikeyperes/smp-publication-integration
- * Version: 2.13.33
+ * Version: 2.14.0
  * Text Domain: smp-publication-integration
  * Domain Path: /languages
  * Author URI: https://michaelperes.com
@@ -72,26 +72,8 @@ require_once __DIR__ . "/src/Support/PluginInventory.php";
 require_once __DIR__ . "/src/Admin/Ajax.php";
 require_once __DIR__ . "/src/Admin/Dashboard.php";
 
-final class Config {
-    public const VERSION = "2.13.33";
-
-    public static string $plugin_name        = 'SMP Publication Integration';
-    public static string $plugin_slug        = 'smp-publication-integration';
-    public static string $plugin_folder_name = 'smp-publication-integration';
-    public static string $plugin_file        = "smp-publication-integration.php";
-
-    public static string $settings_page_name          = 'SMP Publication Integration';
-    public static string $settings_page_capability    = 'manage_options';
-    public static string $settings_page_slug          = 'smp-publication-integration';
-    public static string $settings_page_display_title = 'SMP Publication Integration';
-
-    public static string $github_repo   = 'mikeyperes/smp-publication-integration';
-    public static string $github_branch = 'main';
-
-    public static function plugin_basename(): string {
-        return plugin_basename( __FILE__ );
-    }
-}
+// Keep Config available to existing integrations while sharing the canonical metadata.
+class_alias( Support\PluginMetadata::class, __NAMESPACE__ . '\\Config' );
 
 Support\BootstrapMigration::register( Config::$plugin_folder_name, Config::$plugin_file );
 add_action( 'smpi_refresh_schema_detection_report', [ Admin\Dashboard::class, 'refresh_schema_detection_report' ] );
