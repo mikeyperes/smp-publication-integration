@@ -15,6 +15,7 @@ final class AuthorQueryIntegration {
     private const ELEMENTOR_CURRENT_QUERY_HOOKS = [
         "elementor/query/get_query_args/current_query",
         "elementor_pro/query_control/get_query_args/current_query",
+        "elementor/theme/posts_archive/query_posts/query_vars",
     ];
 
     private AuthorAssignmentRepository $repository;
@@ -30,6 +31,7 @@ final class AuthorQueryIntegration {
         $elementor_priority = PHP_INT_MAX - 5;
         add_filter( "elementor/query/get_query_args/current_query", [ $this, "filter_elementor_query_args" ], $elementor_priority );
         add_filter( "elementor_pro/query_control/get_query_args/current_query", [ $this, "filter_elementor_query_args" ], $elementor_priority );
+        add_filter( "elementor/theme/posts_archive/query_posts/query_vars", [ $this, "filter_elementor_query_args" ], $elementor_priority );
         add_filter( "elementor/query/query_args", [ $this, "filter_elementor_query_args" ], $elementor_priority );
         add_filter( "elementor/query/query_args", [ $this, "filter_related_author_query_args" ], $elementor_priority, 2 );
         add_filter( "elementor/query/fallback_query_args", [ $this, "filter_elementor_query_args" ], $elementor_priority );
@@ -101,6 +103,10 @@ final class AuthorQueryIntegration {
         // WordPress copies the (cleared) author query value into the $author global; restore it,
         // because breadcrumbs (Rank Math) and themes read the archive's author from that global.
         $GLOBALS["author"] = $author_id;
+        // Restore author and author_name for Rank Math after the main query has run.
+        // Safe because Elementor's current_query and posts_archive filters strip them before any secondary query.
+        $wp_query->set( "author", $author_id );
+        $wp_query->set( "author_name", (string) $author->user_nicename );
     }
 
     public function filter_author_clauses( array $clauses, \WP_Query $query ): array {

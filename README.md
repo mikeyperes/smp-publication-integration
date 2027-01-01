@@ -27,6 +27,8 @@ as the frontend. The examples explain named skins versus Elementor-owned skins.
 
 ## Features
 
+- Author archives restore `author` and `author_name` query vars on `wp` (priority 1) after the main co-author query completes so Rank Math serves each author's saved title, description, canonical and `og:url`, while Elementor archive query filters continue stripping them for co-author support (2.14.1).
+
 ### Knowledge Base article integration
 - **Does:** Preserves article features, editorial fields and stored article selections when HWS Base Tools supplies the Knowledge Base. Resources stays with SMP Publication.
 - **Switch:** Article configuration controls individual features. Legacy registration applies only when Core has no current owner.

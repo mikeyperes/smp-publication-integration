@@ -4,7 +4,7 @@ namespace smp_publication_integration\Support;
 
 /** Keep the existing configuration properties available to every integration. */
 final class PluginMetadata {
-    public const VERSION = '2.14.0';
+    public const VERSION = '2.14.1';
     public static string $plugin_name = 'SMP Publication Integration';
     public static string $plugin_slug = 'smp-publication-integration';
     public static string $plugin_folder_name = 'smp-publication-integration';
